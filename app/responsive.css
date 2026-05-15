@@ -1,0 +1,67 @@
+/* Responsive overrides — imported in globals */
+
+@media (max-width: 900px) {
+  .ctafaq-grid {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+  }
+  .hero-visual {
+    order: -1;
+  }
+  .metric-row {
+    gap: 20px !important;
+  }
+  .how-grid {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+  }
+  #how {
+    padding-top: 0px !important;
+  }
+  .how-cards {
+    grid-template-columns: 1fr !important;
+  }
+  .video-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .video-right-card {
+    margin-top: 60px !important;
+  }
+  .faq-header {
+    text-align: center !important;
+  }
+  .faq-header > div {
+    justify-content: center !important;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .testimonials-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .services-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
