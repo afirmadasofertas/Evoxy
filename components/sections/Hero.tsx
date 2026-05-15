@@ -170,7 +170,7 @@ export default function Hero() {
       </div>
 
       {/* Carousel */}
-      <div className="hero-carousel" style={{ opacity: 0, paddingBottom: 80 }}>
+      <div className="hero-carousel hero-carousel-wrap" style={{ opacity: 0, paddingBottom: 80 }}>
         <PanoramaCarousel />
       </div>
     </section>

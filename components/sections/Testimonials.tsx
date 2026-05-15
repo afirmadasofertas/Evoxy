@@ -32,12 +32,24 @@ function VideoCard({
 }: typeof videos[0] & { dark: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   // Colors driven by `dark` prop (changed inline → no CSS dependency)
-  const quoteColor  = dark ? "rgba(255,255,255,0.88)" : "rgba(11,47,59,0.75)";
-  const nameColor   = dark ? "#ffffff" : "rgba(11,47,59,0.9)";
-  const tagColor    = dark ? "rgba(255,255,255,0.6)" : "rgba(11,47,59,0.5)";
-  const tagBorder   = dark ? "rgba(255,255,255,0.25)" : "rgba(11,47,59,0.2)";
+  const quoteColor = dark ? "rgba(255,255,255,0.88)" : "rgba(11,47,59,0.75)";
+  const nameColor  = dark ? "#ffffff" : "rgba(11,47,59,0.9)";
+  const tagColor   = dark ? "rgba(255,255,255,0.6)" : "rgba(11,47,59,0.5)";
+  const tagBorder  = dark ? "rgba(255,255,255,0.25)" : "rgba(11,47,59,0.2)";
+
+  function handlePlay() {
+    if (playing) return;
+    // Set src synchronously inside the click handler so the browser
+    // preserves the user-gesture context → audio plays without being blocked
+    if (iframeRef.current) {
+      iframeRef.current.src =
+        `${BASE}/${id}/iframe?autoplay=1&muted=false&controls=1&loop=false`;
+    }
+    setPlaying(true);
+  }
 
   return (
     <div>
@@ -50,10 +62,11 @@ function VideoCard({
           background: "#071824",
           cursor: playing ? "default" : "pointer",
         }}
-        onClick={() => !playing && setPlaying(true)}
+        onClick={handlePlay}
       >
         <iframe
-          src={`${BASE}/${id}/iframe?autoplay=${playing}&muted=false&controls=${playing}&loop=false`}
+          ref={iframeRef}
+          src={`${BASE}/${id}/iframe?autoplay=0&muted=false&controls=0&loop=false`}
           style={{
             position: "absolute",
             top: 0,

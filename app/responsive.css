@@ -8,6 +8,9 @@
 }
 
 @media (max-width: 768px) {
+  .hero-carousel-wrap {
+    margin-top: -60px;
+  }
   .hero-grid {
     grid-template-columns: 1fr !important;
     gap: 48px !important;
